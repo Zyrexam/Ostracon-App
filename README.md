@@ -8,6 +8,8 @@
 
 Ostracon pairs a fast CodeMirror editor with a live, fully rendered preview, a workspace sidebar and native file handling - and never phones home.
 
+The product site lives at [ostracon-two.vercel.app](https://ostracon-two.vercel.app/).
+
 <p align="center">
   <img src="docs/screenshot.png" alt="Ostracon editing field-notes.md with the editor and rendered preview side by side" width="960" />
 </p>
