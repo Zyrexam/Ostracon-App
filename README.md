@@ -67,6 +67,14 @@ bun run tauri build
 
 Installers are written to `src-tauri/target/release/bundle/`.
 
+| Platform | Bundles |
+| --- | --- |
+| Windows | `.msi` and NSIS `.exe` |
+| macOS | `.app` and `.dmg` (`--target universal-apple-darwin` for one binary on both architectures) |
+| Linux | `.deb` and `.AppImage` (needs `libwebkit2gtk-4.1-dev`) |
+
+macOS keeps its native traffic lights over the app's titlebar via `src-tauri/tauri.macos.conf.json`. The "Build installers" workflow (`.github/workflows/release.yml`) builds Windows, macOS (arm64 and x64) and Linux on GitHub Actions; pushing a `v*` tag also opens a draft release. Bundles are unsigned, so macOS asks for confirmation on first launch.
+
 ## Tests
 
 ```bash

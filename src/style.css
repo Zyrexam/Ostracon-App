@@ -305,6 +305,15 @@ body {
   align-self: stretch;
 }
 
+/* macOS draws its own traffic lights over the titlebar. */
+.is-macos .titlebar {
+  padding-left: 80px;
+}
+
+.is-macos .titlebar-controls {
+  display: none;
+}
+
 .win-btn {
   width: 46px;
   display: grid;

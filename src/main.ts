@@ -30,14 +30,18 @@ import { confirmAction } from "./dialogs";
 import { openMenuAt, type MenuItem } from "./menus";
 import { basename, toggleTaskAt } from "./utils";
 
+const isMac = navigator.userAgent.includes("Mac");
+if (isMac) document.documentElement.classList.add("is-macos");
+const MOD = isMac ? "Cmd" : "Ctrl";
+
 const WELCOME = `# Welcome to Ostracon
 
 A local-first Markdown viewer and editor.
 
-- Open a file with **Ctrl+O**, or drag one into the window
+- Open a file with **${MOD}+O**, or drag one into the window
 - Open a folder in the sidebar to browse a workspace
-- Quick open with **Ctrl+P**, save with **Ctrl+S**
-- Toggle find & replace with **Ctrl+F** / **Ctrl+H**
+- Quick open with **${MOD}+P**, save with **${MOD}+S**
+- Toggle find & replace with **${MOD}+F** / **${MOD}+H**
 
 ## GitHub Flavored Markdown
 

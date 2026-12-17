@@ -181,17 +181,26 @@ fn open_document_window(app: tauri::AppHandle, path: String) -> Result<(), Strin
         format!("doc-{}", *counter)
     };
 
-    WebviewWindowBuilder::new(
+    let builder = WebviewWindowBuilder::new(
         &app,
         &label,
         WebviewUrl::App(format!("index.html?file={}", encode_path(&path)).into()),
     )
     .title("Ostracon")
     .inner_size(1000.0, 720.0)
-    .min_inner_size(640.0, 480.0)
-    .decorations(false)
-    .build()
-    .map_err(|e| e.to_string())?;
+    .min_inner_size(640.0, 480.0);
+
+    // macOS keeps its traffic lights over the app's own titlebar; the other
+    // platforms draw the custom window controls.
+    #[cfg(target_os = "macos")]
+    let builder = builder
+        .decorations(true)
+        .title_bar_style(tauri::TitleBarStyle::Overlay)
+        .hidden_title(true);
+    #[cfg(not(target_os = "macos"))]
+    let builder = builder.decorations(false);
+
+    builder.build().map_err(|e| e.to_string())?;
 
     registry.paths.lock().unwrap().insert(path, label);
     Ok(())
