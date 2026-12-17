@@ -8,6 +8,10 @@
 
 Ostracon pairs a fast CodeMirror editor with a live, fully rendered preview, a workspace sidebar and native file handling - and never phones home.
 
+<p align="center">
+  <img src="docs/screenshot.png" alt="Ostracon editing field-notes.md with the editor and rendered preview side by side" width="960" />
+</p>
+
 ## Features
 
 **Writing**
@@ -34,10 +38,12 @@ Ostracon pairs a fast CodeMirror editor with a live, fully rendered preview, a w
 - Custom frameless titlebar with native window controls
 - Auto-reload on external changes, unsaved-changes protection, window state memory
 - Export to standalone HTML, or print / save as PDF
-- Three themes (Light, Ocean, Dark) and a choice of editor fonts
+- Three themes (Light, Ocean, Dark; Light by default) and a choice of editor fonts
 - Fully offline: no telemetry, no cloud, no accounts
 
 ## Keyboard shortcuts
+
+On macOS, use Cmd where Ctrl is listed.
 
 | Shortcut | Action |
 | --- | --- |

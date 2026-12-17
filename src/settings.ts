@@ -11,7 +11,7 @@ export interface Settings {
 const KEY = "ostracon.settings";
 
 export function loadSettings(): Settings {
-  const settings: Settings = { theme: "system", editorFont: "jetbrains-mono" };
+  const settings: Settings = { theme: "light", editorFont: "jetbrains-mono" };
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings>;
     if (raw.theme === "light" || raw.theme === "ocean" || raw.theme === "dark" || raw.theme === "system") {
