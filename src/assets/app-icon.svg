@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Ostracon mark: strata, layers of clay -->
+  <rect width="128" height="128" rx="28" fill="#1b1712"/>
+  <rect x="22" y="72" width="84" height="16" rx="6" fill="#8a3b1c"/>
+  <rect x="28" y="52" width="72" height="16" rx="6" fill="#b4532a"/>
+  <rect x="34" y="32" width="60" height="16" rx="6" fill="#c9a24b"/>
+  <g stroke="#1b1712" stroke-width="3" stroke-linecap="round">
+    <line x1="52" y1="40" x2="50" y2="40"/>
+    <line x1="62" y1="40" x2="60" y2="40"/>
+    <line x1="72" y1="40" x2="70" y2="40"/>
+  </g>
+</svg>

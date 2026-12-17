@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ostracon",
+  "version": "1.0.0",
+  "identifier": "com.ostracon.app",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Ostracon",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 480,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: asset: http://asset.localhost; connect-src ipc: http://ipc.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": ["**"],
+          "deny": [
+            "$HOME/.ssh",
+            "$HOME/.ssh/**",
+            "$HOME/.aws",
+            "$HOME/.aws/**",
+            "$HOME/.gnupg",
+            "$HOME/.gnupg/**"
+          ]
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Ostracon",
+    "category": "Productivity",
+    "shortDescription": "Local-first Markdown viewer and editor",
+    "longDescription": "Ostracon is a fast, local-first desktop app for reading and writing Markdown. It pairs a CodeMirror editor with a live rendered preview, supports math and diagrams, and keeps everything on your machine.",
+    "copyright": "Copyright © 2026 Ostracon contributors",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

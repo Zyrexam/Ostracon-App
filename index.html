@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ostracon</title>
+  </head>
+
+  <body>
+    <div class="app">
+      <header class="titlebar" data-tauri-drag-region>
+        <div class="brand" data-tauri-drag-region>
+          <img id="app-mark" class="brand-mark" alt="" data-tauri-drag-region />
+          <span class="brand-name" data-tauri-drag-region>Ostracon</span>
+        </div>
+        <div class="doc-title" data-tauri-drag-region>
+          <span id="file-name" data-tauri-drag-region>Untitled</span>
+          <span id="dirty" class="dirty" title="Unsaved changes" hidden></span>
+        </div>
+        <div class="titlebar-controls">
+          <button id="win-min" class="win-btn" aria-label="Minimize"><i class="ph ph-minus" aria-hidden="true"></i></button>
+          <button id="win-max" class="win-btn" aria-label="Maximize"><i class="ph ph-square" aria-hidden="true"></i></button>
+          <button id="win-close" class="win-btn win-btn--close" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
+        </div>
+      </header>
+
+      <div class="body">
+        <aside class="sidebar" id="sidebar" aria-label="Workspace files">
+          <header class="sidebar-head">
+            <span class="sidebar-title">Workspace</span>
+            <div class="sidebar-actions">
+              <button id="open-folder-btn" class="icon-btn" title="Open folder" aria-label="Open folder"><i class="ph ph-folder-open" aria-hidden="true"></i></button>
+              <button id="refresh-btn" class="icon-btn" title="Refresh" aria-label="Refresh workspace"><i class="ph ph-arrow-clockwise" aria-hidden="true"></i></button>
+            </div>
+          </header>
+          <div class="tree" id="tree"></div>
+        </aside>
+
+        <main class="workspace">
+          <div class="toolbar">
+            <button id="sidebar-toggle" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar" aria-pressed="true"><i class="ph ph-sidebar-simple" aria-hidden="true"></i></button>
+            <span class="toolbar-divider"></span>
+            <button id="open-btn" class="btn"><i class="ph ph-folder-open" aria-hidden="true"></i>Open</button>
+            <button id="save-btn" class="btn"><i class="ph ph-floppy-disk" aria-hidden="true"></i>Save</button>
+            <span class="toolbar-spacer"></span>
+            <div class="segmented" role="group" aria-label="Layout">
+              <button data-mode="editor">Editor</button>
+              <button data-mode="split" class="active">Split</button>
+              <button data-mode="preview">Preview</button>
+            </div>
+            <button id="more-btn" class="icon-btn" aria-label="More actions" title="More"><i class="ph ph-dots-three" aria-hidden="true"></i></button>
+          </div>
+
+          <div class="tabbar" id="tabbar" role="tablist"></div>
+
+          <div class="panes" id="panes" data-mode="split">
+            <div class="pane editor-pane" id="editor-pane">
+              <div id="editor"></div>
+              <div class="findbar" id="findbar" hidden>
+                <div class="findbar-row">
+                  <input id="find-input" class="find-input" placeholder="Find" />
+                  <button id="find-case" class="find-toggle" title="Match case">Aa</button>
+                  <button id="find-word" class="find-toggle" title="Whole word">W</button>
+                  <button id="find-regex" class="find-toggle" title="Regular expression">.*</button>
+                  <span id="find-count" class="find-count"></span>
+                  <button id="find-prev" class="icon-btn" title="Previous match" aria-label="Previous match"><i class="ph ph-caret-up" aria-hidden="true"></i></button>
+                  <button id="find-next" class="icon-btn" title="Next match" aria-label="Next match"><i class="ph ph-caret-down" aria-hidden="true"></i></button>
+                  <button id="find-close" class="icon-btn" title="Close" aria-label="Close find bar"><i class="ph ph-x" aria-hidden="true"></i></button>
+                </div>
+                <div class="findbar-row">
+                  <input id="replace-input" class="find-input" placeholder="Replace" />
+                  <button id="replace-btn" class="btn">Replace</button>
+                  <button id="replace-all-btn" class="btn">Replace all</button>
+                </div>
+              </div>
+            </div>
+            <div class="pane preview-pane" id="preview"><div class="preview" id="preview-content"></div></div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="statusbar">
+        <span id="status"></span>
+        <span id="status-message" class="status-message" role="status"></span>
+      </footer>
+    </div>
+
+    <div class="palette-backdrop" id="palette" hidden>
+      <div class="palette">
+        <input id="palette-input" class="palette-input" placeholder="Go to file…" aria-label="Go to file" />
+        <ul id="palette-list" class="palette-list"></ul>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
