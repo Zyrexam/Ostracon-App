@@ -132,6 +132,7 @@ function prepareTasks(root: HTMLElement) {
   for (const input of root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')) {
     input.disabled = false;
     input.closest("li")?.classList.add("task-item");
+    input.closest("ul")?.classList.add("contains-task-list");
   }
 }
 

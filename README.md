@@ -1,20 +1,58 @@
-# Ostracon
+<p align="center">
+  <img src="src/assets/app-icon.svg" width="88" alt="Ostracon app icon" />
+</p>
 
-A fast, local-first desktop Markdown viewer and editor.
+<h1 align="center">Ostracon</h1>
+
+<p align="center">A local-first Markdown editor and viewer for the desktop.</p>
+
+Ostracon pairs a fast CodeMirror editor with a live, fully rendered preview, a workspace sidebar and native file handling - and never phones home.
 
 ## Features
 
-- CodeMirror 6 editor with live GitHub-Flavored Markdown preview
-- Tabs, quick open (`Ctrl+P`), find & replace (`Ctrl+F` / `Ctrl+H`)
-- Workspace sidebar: open a folder, browse the tree, create, rename, delete and reveal files
-- TeX math (KaTeX), Mermaid diagrams, color swatches, local images, clickable task lists
+**Writing**
+
+- CodeMirror 6 editor with Markdown syntax highlighting and line wrapping
+- Live GitHub-Flavored Markdown preview: tables, task lists, strikethrough, autolinks
+- Find & replace with match count, case / whole-word / regex toggles and replace-all
+- Tabs with independent undo history, and quick open across the workspace
+
+**Reading**
+
+- TeX math (KaTeX), Mermaid diagrams, color swatches next to hex values
+- Local images rendered inline, heading anchors, clickable task checkboxes
+- Editor / Split / Preview layouts
+
+**Workspace**
+
+- Open a folder and browse a lazy file tree
+- Create, rename, delete and reveal files from the sidebar
+- Open a document in its own window with Ctrl+Click
+
+**Desktop**
+
+- Custom frameless titlebar with native window controls
+- Auto-reload on external changes, unsaved-changes protection, window state memory
 - Export to standalone HTML, or print / save as PDF
-- Open a document in its own window with `Ctrl+Click`
-- Light, Ocean and Dark themes, plus a choice of editor fonts
-- Auto-reload when the file changes on disk, unsaved-changes protection, window state persistence
-- No telemetry, no cloud, works offline
+- Three themes (Light, Ocean, Dark) and a choice of editor fonts
+- Fully offline: no telemetry, no cloud, no accounts
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+O | Open file |
+| Ctrl+S | Save |
+| Ctrl+P | Quick open |
+| Ctrl+F | Find |
+| Ctrl+H | Find and replace |
+| Ctrl+T | New tab |
+| Ctrl+W | Close tab |
+| Ctrl+Click | Open file in a new window |
 
 ## Development
+
+Requirements: Bun, Rust and the Tauri prerequisites for your platform.
 
 ```bash
 bun install
@@ -27,7 +65,7 @@ bun run tauri dev
 bun run tauri build
 ```
 
-The installer is written under `src-tauri/target/release/bundle/`.
+Installers are written to `src-tauri/target/release/bundle/`.
 
 ## Tests
 
@@ -35,4 +73,6 @@ The installer is written under `src-tauri/target/release/bundle/`.
 bun run test
 ```
 
-See [SPEC.md](SPEC.md) for the product spec.
+## Stack
+
+Tauri 2 (Rust) · TypeScript · Vite · CodeMirror 6 · marked · DOMPurify · KaTeX · Mermaid

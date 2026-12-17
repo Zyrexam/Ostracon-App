@@ -4,7 +4,7 @@ export interface DialogButton {
   kind?: "primary" | "danger";
 }
 
-export interface DialogResult {
+interface DialogResult {
   value: string;
   input: string;
 }
