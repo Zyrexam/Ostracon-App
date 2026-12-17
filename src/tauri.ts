@@ -8,6 +8,7 @@ export interface DirEntry {
 
 export const readFile = (path: string) => invoke<string>("read_file", { path });
 export const writeFile = (path: string, contents: string) => invoke<void>("write_file", { path, contents });
+export const readImageDataUrl = (path: string) => invoke<string>("read_image_data_url", { path });
 export const listDir = (path: string) => invoke<DirEntry[]>("list_dir", { path });
 export const walkFiles = (root: string) => invoke<DirEntry[]>("walk_files", { root });
 export const createFile = (path: string) => invoke<void>("create_file", { path });

@@ -38,7 +38,7 @@ Ostracon pairs a fast CodeMirror editor with a live, fully rendered preview, a w
 - Custom frameless titlebar with native window controls
 - Auto-reload on external changes, unsaved-changes protection, window state memory
 - Export to standalone HTML, or print / save as PDF
-- Three themes (Light, Ocean, Dark; Light by default) and a choice of editor fonts
+- Theme choices (System, Light, Ocean, Dark; Light by default) and a choice of editor fonts
 - Fully offline: no telemetry, no cloud, no accounts
 
 ## Keyboard shortcuts
