@@ -1,6 +1,5 @@
-import { open } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
-import { createDir, createFile, deletePath, listDir, renamePath, type DirEntry } from "./tauri";
+import { createDir, createFile, deletePath, listDir, pickOpenFolder, renamePath, type DirEntry } from "./tauri";
 import { confirmAction, promptText } from "./dialogs";
 import { openMenu, type MenuItem } from "./menus";
 import { dirname, joinPath } from "./utils";
@@ -52,9 +51,9 @@ export function setupSidebar(options: SidebarOptions): SidebarHandle {
   }
 
   async function openFolder() {
-    const picked = await open({ directory: true, multiple: false });
+    const picked = await pickOpenFolder();
     if (!picked) return;
-    workspaceRoot = picked as string;
+    workspaceRoot = picked;
     localStorage.setItem(WORKSPACE_KEY, workspaceRoot);
     expanded.clear();
     await refresh();

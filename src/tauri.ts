@@ -8,7 +8,11 @@ export interface DirEntry {
 
 export const readFile = (path: string) => invoke<string>("read_file", { path });
 export const writeFile = (path: string, contents: string) => invoke<void>("write_file", { path, contents });
-export const readImageDataUrl = (path: string) => invoke<string>("read_image_data_url", { path });
+export const readImageDataUrl = (path: string, doc: string) => invoke<string>("read_image_data_url", { path, doc });
+export const pickOpenFile = () => invoke<string | null>("pick_open_file");
+export const pickOpenFolder = () => invoke<string | null>("pick_open_folder");
+export const pickSaveFile = (defaultPath: string, filterName: string, extensions: string[]) =>
+  invoke<string | null>("pick_save_file", { defaultPath, filterName, extensions });
 export const listDir = (path: string) => invoke<DirEntry[]>("list_dir", { path });
 export const walkFiles = (root: string) => invoke<DirEntry[]>("walk_files", { root });
 export const createFile = (path: string) => invoke<void>("create_file", { path });

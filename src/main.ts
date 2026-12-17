@@ -14,7 +14,6 @@ import "katex/dist/katex.min.css";
 import "./style.css";
 
 import appMarkUrl from "./assets/app-icon.svg";
-import { open, save } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -25,7 +24,7 @@ import { setupSidebar } from "./sidebar";
 import { setupQuickOpen } from "./quick-open";
 import { applySettings, loadSettings, openSettingsDialog } from "./settings";
 import { exportHtml, exportPdf } from "./export";
-import { fileMtime, openDocumentWindow, readFile, writeFile } from "./tauri";
+import { fileMtime, openDocumentWindow, pickOpenFile, pickSaveFile, readFile, writeFile } from "./tauri";
 import { confirmAction } from "./dialogs";
 import { openMenuAt, type MenuItem } from "./menus";
 import { basename, toggleTaskAt } from "./utils";
@@ -81,8 +80,6 @@ const sidebarEl = $<HTMLElement>("#sidebar");
 const sidebarToggle = $<HTMLButtonElement>("#sidebar-toggle");
 const panesEl = $<HTMLDivElement>("#panes");
 const tabbarEl = $<HTMLDivElement>("#tabbar");
-
-const markdownFilter = [{ name: "Markdown", extensions: ["md", "markdown", "mdx", "txt"] }];
 
 applySettings(loadSettings());
 $<HTMLImageElement>("#app-mark").src = appMarkUrl;
@@ -211,15 +208,15 @@ async function openFile(path: string) {
 }
 
 async function pickAndOpen() {
-  const picked = await open({ multiple: false, filters: markdownFilter });
-  if (picked) await openFile(picked as string);
+  const picked = await pickOpenFile();
+  if (picked) await openFile(picked);
 }
 
 async function saveActive(): Promise<boolean> {
   const tab = activeTab();
   let path = tab.path;
   if (!path) {
-    path = await save({ filters: markdownFilter, defaultPath: "untitled.md" });
+    path = await pickSaveFile("untitled.md", "Markdown", ["md", "markdown", "mdx", "txt"]);
     if (!path) return false;
   }
   try {

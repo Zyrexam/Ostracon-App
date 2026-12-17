@@ -1,6 +1,5 @@
-import { save } from "@tauri-apps/plugin-dialog";
 import katexCss from "katex/dist/katex.min.css?inline";
-import { readImageDataUrl, writeFile } from "./tauri";
+import { pickSaveFile, writeFile } from "./tauri";
 import { basename, escapeHtml } from "./utils";
 
 const EXPORT_CSS = `
@@ -24,28 +23,11 @@ body { margin: 0; background: #ffffff; color: #1f2328; }
 @media print { .preview { padding: 0; } }
 `;
 
-async function inlineLocalImages(html: string): Promise<string> {
-  const root = document.createElement("div");
-  root.innerHTML = html;
-  for (const img of root.querySelectorAll<HTMLImageElement>("img")) {
-    const src = img.getAttribute("src") ?? "";
-    const match = /^(?:https?:\/\/asset\.localhost\/|asset:\/\/localhost\/)(.*)$/i.exec(src);
-    if (!match) continue;
-    try {
-      img.setAttribute("src", await readImageDataUrl(decodeURIComponent(match[1].split(/[?#]/)[0])));
-    } catch {
-      // Keep the original src if the image file can no longer be read.
-    }
-  }
-  return root.innerHTML;
-}
-
 export async function exportHtml(html: string, sourcePath: string | null): Promise<boolean> {
   const defaultPath = `${sourcePath ? sourcePath.replace(/\.[^.\\/]+$/, "") : "untitled"}.html`;
-  const path = await save({ defaultPath, filters: [{ name: "HTML", extensions: ["html"] }] });
+  const path = await pickSaveFile(defaultPath, "HTML", ["html"]);
   if (!path) return false;
 
-  const embedded = await inlineLocalImages(html);
   const title = escapeHtml(sourcePath ? basename(sourcePath) : "Untitled");
   const doc = `<!doctype html>
 <html lang="en">
@@ -60,7 +42,7 @@ ${EXPORT_CSS}
 </head>
 <body>
 <article class="preview">
-${embedded}
+${html}
 </article>
 </body>
 </html>

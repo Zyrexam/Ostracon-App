@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { basename, dirname, fuzzyScore, joinPath, toggleTaskAt } from "../src/utils";
+import { basename, dirname, escapeHtml, fuzzyScore, joinPath, toggleTaskAt } from "../src/utils";
 
 describe("path helpers", () => {
   test("basename handles windows and posix separators", () => {
@@ -32,6 +32,13 @@ describe("fuzzyScore", () => {
 
   test("empty query matches everything", () => {
     expect(fuzzyScore("", "anything")).toBe(1);
+  });
+});
+
+describe("escapeHtml", () => {
+  test("escapes the characters that could close a tag or attribute", () => {
+    expect(escapeHtml(`<b a="x">Tom & Jerry's</b>`)).toBe("&lt;b a=&quot;x&quot;&gt;Tom &amp; Jerry's&lt;/b&gt;");
+    expect(escapeHtml("plain")).toBe("plain");
   });
 });
 

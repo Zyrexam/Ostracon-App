@@ -1,7 +1,7 @@
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import katex from "katex";
-import { convertFileSrc } from "@tauri-apps/api/core";
+import { readImageDataUrl } from "./tauri";
 import { dirname, joinPath } from "./utils";
 
 let mermaidPromise: Promise<typeof import("mermaid")> | null = null;
@@ -21,7 +21,7 @@ async function getMermaid() {
 
 export function renderMarkdown(container: HTMLElement, text: string, filePath: string | null) {
   container.innerHTML = DOMPurify.sanitize(marked.parse(stripFrontmatter(text)) as string);
-  resolveImages(container, filePath);
+  void resolveImages(container, filePath);
   addHeadingIds(container);
   renderMath(container);
   renderSwatches(container);
@@ -33,7 +33,7 @@ function stripFrontmatter(text: string): string {
   return text.replace(/^---\r?\n(?:[\w-]+:.*\r?\n)+---\r?\n?/, "");
 }
 
-function resolveImages(root: HTMLElement, filePath: string | null) {
+async function resolveImages(root: HTMLElement, filePath: string | null) {
   if (!filePath) return;
   const baseDir = dirname(filePath);
   for (const img of root.querySelectorAll<HTMLImageElement>("img")) {
@@ -41,7 +41,11 @@ function resolveImages(root: HTMLElement, filePath: string | null) {
     if (!src || /^(https?:|data:|blob:|asset:|file:)/i.test(src)) continue;
     const clean = decodeURI(src.split("#")[0].split("?")[0]);
     const absolute = /^[a-zA-Z]:[\\/]/.test(clean) || clean.startsWith("/") ? clean : joinPath(baseDir, clean.replace(/^\.\//, ""));
-    img.src = convertFileSrc(absolute);
+    try {
+      img.src = await readImageDataUrl(absolute, filePath);
+    } catch {
+      // The image is outside what this document may read; keep the alt text.
+    }
   }
 }
 
