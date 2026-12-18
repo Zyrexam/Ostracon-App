@@ -102,6 +102,27 @@ function flashStatus(message: string, isError = false) {
   }, 4000);
 }
 
+const ZOOM_KEY = "ostracon.zoom";
+const ZOOM_MIN = 0.5;
+const ZOOM_MAX = 2;
+const ZOOM_STEP = 0.1;
+
+function loadZoom(): number {
+  const raw = Number(localStorage.getItem(ZOOM_KEY));
+  return Number.isFinite(raw) && raw >= ZOOM_MIN && raw <= ZOOM_MAX ? raw : 0.9;
+}
+
+let zoomLevel = loadZoom();
+
+function applyZoom(next: number) {
+  zoomLevel = Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, next)) * 10) / 10;
+  localStorage.setItem(ZOOM_KEY, String(zoomLevel));
+  void getCurrentWebview().setZoom(zoomLevel);
+  flashStatus(`Zoom ${Math.round(zoomLevel * 100)}%`);
+}
+
+void getCurrentWebview().setZoom(zoomLevel);
+
 const RECENT_KEY = "ostracon.recent";
 
 function recentFiles(): string[] {
@@ -573,6 +594,15 @@ window.addEventListener(
     } else if (key === "t") {
       event.preventDefault();
       newUntitledTab();
+    } else if (key === "=" || key === "+") {
+      event.preventDefault();
+      applyZoom(zoomLevel + ZOOM_STEP);
+    } else if (key === "-" || key === "_") {
+      event.preventDefault();
+      applyZoom(zoomLevel - ZOOM_STEP);
+    } else if (key === "0") {
+      event.preventDefault();
+      applyZoom(1);
     }
   },
   true,
